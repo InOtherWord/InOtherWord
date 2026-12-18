@@ -1,0 +1,196 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 224 52% 6%;
+    --foreground: 220 30% 95%;
+    --card: 226 45% 9%;
+    --card-foreground: 220 30% 95%;
+    --popover: 226 45% 9%;
+    --popover-foreground: 220 30% 95%;
+    --primary: 42 89% 64%;
+    --primary-foreground: 224 52% 8%;
+    --secondary: 225 32% 15%;
+    --secondary-foreground: 220 30% 95%;
+    --muted: 225 30% 14%;
+    --muted-foreground: 222 16% 63%;
+    --accent: 225 32% 16%;
+    --accent-foreground: 220 30% 95%;
+    --destructive: 0 72% 55%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 226 28% 19%;
+    --input: 226 28% 19%;
+    --ring: 42 89% 64%;
+    --chart-1: 42 89% 64%;
+    --chart-2: 154 70% 55%;
+    --chart-3: 200 80% 60%;
+    --chart-4: 280 60% 65%;
+    --chart-5: 12 76% 61%;
+    --radius: 1rem;
+    --font-heading: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+    --font-body: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+    --font-display: "Instrument Serif", "Iowan Old Style", Georgia, serif;
+    --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    --match: 154 70% 55%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    @apply bg-background text-foreground font-body antialiased;
+    background-image:
+      radial-gradient(58rem 30rem at 12% -8%, rgba(245, 196, 81, 0.1), transparent 62%),
+      radial-gradient(48rem 26rem at 92% 4%, rgba(61, 220, 151, 0.08), transparent 60%);
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+  }
+
+  ::selection {
+    background: rgba(245, 196, 81, 0.28);
+  }
+}
+
+/* ---------- surfaces ---------- */
+.surface {
+  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.055), rgba(255, 255, 255, 0.012));
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 24px 60px -32px rgba(0, 0, 0, 0.9);
+}
+
+.surface-quiet {
+  background-color: rgba(255, 255, 255, 0.025);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.hairline {
+  border-color: rgba(255, 255, 255, 0.08);
+}
+
+.gold-text {
+  color: hsl(var(--primary));
+}
+
+.eyebrow {
+  font-size: 0.7rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  font-weight: 600;
+}
+
+/* ---------- match highlighting ---------- */
+.match-token {
+  background-color: rgba(61, 220, 151, 0.92);
+  color: #06120d;
+  border-radius: 0.3rem;
+  padding: 0.05em 0.22em;
+  font-weight: 600;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
+.match-token--near {
+  background-color: rgba(125, 168, 255, 0.9);
+  color: #071022;
+}
+
+.match-token--opposite {
+  background-color: rgba(245, 162, 92, 0.9);
+  color: #1a0f05;
+}
+
+/* ---------- advertisement slots ---------- */
+.ad-slot {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.ad-slot__inner {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.15rem;
+  border: 1px dashed rgba(255, 255, 255, 0.14);
+  border-radius: 0.9rem;
+  background-color: rgba(255, 255, 255, 0.018);
+  color: rgba(255, 255, 255, 0.36);
+  text-align: center;
+}
+
+.ad-slot--horizontal .ad-slot__inner {
+  min-height: 92px;
+  padding: 0.9rem 1rem;
+}
+
+.ad-slot--vertical .ad-slot__inner {
+  min-height: 340px;
+  padding: 1rem;
+}
+
+.ad-slot__tag {
+  font-size: 0.58rem;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+}
+
+.ad-slot__label {
+  font-size: 0.72rem;
+  color: rgba(255, 255, 255, 0.24);
+}
+
+/* ---------- motion ---------- */
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pop {
+  0% {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.animate-rise {
+  animation: rise 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-pop {
+  animation: pop 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.delay-1 { animation-delay: 70ms; }
+.delay-2 { animation-delay: 140ms; }
+.delay-3 { animation-delay: 210ms; }
+.delay-4 { animation-delay: 280ms; }
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-rise,
+  .animate-pop {
+    animation: none;
+  }
+}
